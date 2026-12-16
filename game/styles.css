@@ -1,0 +1,138 @@
+/* The Wayang Workshop — deep teak, brass and indigo. Big type first:
+   the counter, clock and panels must read at contact-sheet size. */
+:root {
+  --ink: #f7ead2;
+  --ink-dim: #cdb287;
+  --bg: #17100b;
+  --panel: #241811;
+  --brass: #e8a33d;
+  --brass-hot: #ffc65c;
+  --teal: #1f7a72;
+  --red: #d94f3d;
+  --line: #4a3421;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background:
+    radial-gradient(1100px 500px at 50% -120px, #3a2413 0%, transparent 60%),
+    var(--bg);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 10px 14px 8px; gap: 8px; overflow: hidden;
+}
+#topbar {
+  width: 100%; max-width: 1240px; display: flex; align-items: stretch;
+  gap: 14px; justify-content: space-between;
+}
+#brand { display: flex; gap: 12px; align-items: center; min-width: 340px; }
+#brand-mark {
+  font-size: 44px; line-height: 1; color: var(--brass-hot);
+  text-shadow: 0 2px 0 #7a4a12;
+}
+#brand h1 { font-size: 30px; letter-spacing: .4px; color: #ffe9bd; }
+#scene-line { font-size: 15px; color: #d8bd8f; font-style: italic; margin-top: 2px; }
+#counter {
+  background: linear-gradient(180deg, #2e1d10, #211407);
+  border: 2px solid var(--brass); border-radius: 14px;
+  padding: 6px 22px 8px; text-align: center; min-width: 250px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.45), inset 0 1px 0 #6b4a22;
+}
+#found-count { display: block; font-size: 16px; letter-spacing: 2px; color: #e8cf9f; }
+#remain-count { display: block; font-size: 34px; line-height: 1.05; color: var(--brass-hot); }
+#progress-dots { display: flex; gap: 5px; justify-content: center; margin-top: 5px; }
+#progress-dots i {
+  width: 13px; height: 13px; border-radius: 50%;
+  border: 2px solid #8a6a3b; background: transparent;
+}
+#progress-dots i.on { background: var(--teal); border-color: #57c7ba; }
+#meters { display: flex; gap: 10px; }
+.meter {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 6px 16px; min-width: 128px; text-align: center;
+}
+.meter label { display: block; font-size: 11px; letter-spacing: 3px; color: #b99a68; }
+.meter strong { font-size: 30px; line-height: 1.1; color: #ffe9bd; font-variant-numeric: tabular-nums; }
+.meter span { display: block; font-size: 13px; color: #d8bd8f; }
+#hearts { color: var(--red); letter-spacing: 3px; }
+#timebar { height: 7px; background: #120b06; border-radius: 4px; margin-top: 4px; overflow: hidden; }
+#timebar-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--teal), #57c7ba); transition: width .25s linear; }
+#timebar-fill.low { background: linear-gradient(90deg, var(--red), var(--brass)); }
+
+#stage {
+  position: relative; display: flex; gap: 6px; align-items: flex-start;
+  width: 100%; max-width: 1240px; justify-content: center;
+}
+.panel-wrap { flex: 0 1 auto; }
+.panel-wrap figcaption {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0 2px 5px;
+}
+.panel-tag {
+  font-size: 16px; font-weight: bold; letter-spacing: 1.5px;
+  padding: 2px 12px; border-radius: 999px;
+}
+.tag-a { background: var(--teal); color: #eafffb; }
+.tag-b { background: var(--red); color: #fff1ec; }
+.panel-note { font-size: 14px; font-style: italic; color: #c9ab7c; }
+canvas {
+  display: block; width: min(575px, 47vw); height: auto; aspect-ratio: 4 / 3;
+  border: 3px solid #5a3d1e; border-radius: 10px; cursor: crosshair;
+  box-shadow: 0 10px 30px rgba(0,0,0,.55); background: #000;
+}
+#divider {
+  align-self: center; font-size: 34px; color: var(--brass);
+  width: 34px; text-align: center; font-weight: bold;
+}
+#toast {
+  position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: rgba(20, 12, 5, .93); border: 2px solid var(--brass);
+  color: #ffe9bd; font-size: 20px; padding: 8px 22px; border-radius: 999px;
+  pointer-events: none; white-space: nowrap; z-index: 5;
+}
+#overlay {
+  position: absolute; inset: 26px 0 0; z-index: 6;
+  background: rgba(18, 11, 6, .94); border: 2px solid var(--brass);
+  border-radius: 16px; padding: 16px 30px; overflow: auto;
+}
+#overlay h2 { font-size: 30px; color: var(--brass-hot); margin-bottom: 4px; }
+#overlay .sub { font-size: 17px; color: #d8bd8f; font-style: italic; margin-bottom: 12px; }
+#level-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.level-card {
+  background: #2b1c0f; border: 2px solid var(--line); border-radius: 12px;
+  padding: 8px 10px; text-align: center; cursor: pointer; color: var(--ink);
+  font-family: inherit;
+}
+.level-card:hover { border-color: var(--brass); }
+.level-card.locked { opacity: .42; cursor: default; }
+.level-card .num { font-size: 25px; font-weight: bold; color: #ffe9bd; }
+.level-card .name { font-size: 14px; margin: 3px 0; min-height: 30px; }
+.level-card .meta { font-size: 13px; color: #c9ab7c; }
+.level-card .stars { color: var(--brass-hot); font-size: 18px; letter-spacing: 2px; }
+#overlay .big-btn, #overlay button.primary {
+  margin-top: 14px; background: var(--brass); color: #2a1802; border: 0;
+  font: bold 19px Georgia, serif; padding: 10px 30px; border-radius: 999px; cursor: pointer;
+}
+#results-list { columns: 2; font-size: 17px; line-height: 1.55; margin-top: 8px; }
+#results-list .missed { color: #e08a7a; }
+#results-list .got { color: #9fe0d4; }
+
+#controls {
+  width: 100%; max-width: 1240px; display: flex; gap: 9px; align-items: center;
+  justify-content: center; flex-wrap: wrap;
+}
+#controls button {
+  background: #2b1c0f; color: var(--ink); border: 1.5px solid var(--line);
+  font: 16px Georgia, serif; padding: 8px 16px; border-radius: 999px; cursor: pointer;
+}
+#controls button:hover { border-color: var(--brass); }
+#controls button.armed { background: var(--teal); border-color: #57c7ba; color: #eafffb; }
+#controls kbd {
+  font: 12px monospace; background: #120b06; border: 1px solid var(--line);
+  border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; margin-left: 4px;
+}
+#mode-tabs { display: flex; background: #120b06; border: 1.5px solid var(--line); border-radius: 999px; padding: 3px; }
+#mode-tabs button { border: 0; background: transparent; padding: 6px 16px; }
+#mode-tabs button.active { background: var(--brass); color: #2a1802; font-weight: bold; }
+#keys-help { font-size: 14px; color: #b99a68; font-style: italic; }

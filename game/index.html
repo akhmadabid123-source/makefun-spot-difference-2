@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wayang Workshop — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="brand">
+    <div id="brand-mark" aria-hidden="true">◎</div>
+    <div>
+      <h1>The Wayang Workshop</h1>
+      <p id="scene-line">Scene 1 · Bengkel Wayang — the puppet workshop</p>
+    </div>
+  </div>
+  <div id="counter" aria-live="polite">
+    <span id="found-count">0/10 found</span>
+    <strong id="remain-count">10 remain</strong>
+    <div id="progress-dots"></div>
+  </div>
+  <div id="meters">
+    <div class="meter"><label>TIME</label><strong id="clock">2:30</strong>
+      <div id="timebar"><div id="timebar-fill"></div></div></div>
+    <div class="meter"><label>SCORE</label><strong id="score">0</strong>
+      <span id="streak">streak ×0</span></div>
+    <div class="meter"><label>HEARTS</label><strong id="hearts">♥♥♥</strong>
+      <span id="mode-line">Campaign · Level 1</span></div>
+  </div>
+</header>
+
+<main id="stage">
+  <figure class="panel-wrap">
+    <figcaption><span class="panel-tag tag-a">A · ORIGINAL</span>
+      <span class="panel-note">study this one</span></figcaption>
+    <canvas id="panel-a" width="560" height="420"></canvas>
+  </figure>
+  <div id="divider" aria-hidden="true"><span>≠</span></div>
+  <figure class="panel-wrap">
+    <figcaption><span class="panel-tag tag-b">B · ALTERED</span>
+      <span class="panel-note">click a difference on either picture</span></figcaption>
+    <canvas id="panel-b" width="560" height="420"></canvas>
+  </figure>
+  <div id="overlay" hidden></div>
+  <div id="toast" hidden></div>
+</main>
+
+<footer id="controls">
+  <button id="btn-hint" type="button">◎ Hint <span id="hint-count">(3)</span> <kbd>H</kbd></button>
+  <button id="btn-loupe" type="button">⌕ Magnifier <kbd>M</kbd></button>
+  <button id="btn-map" type="button">▦ Level map <kbd>L</kbd></button>
+  <div id="mode-tabs" role="tablist" aria-label="Game mode">
+    <button type="button" data-mode="campaign" class="active">Campaign</button>
+    <button type="button" data-mode="blitz">Blitz 90s</button>
+    <button type="button" data-mode="zen">Zen</button>
+    <button type="button" data-mode="daily">Daily</button>
+  </div>
+  <button id="btn-pause" type="button">❚❚ Pause <kbd>P</kbd></button>
+  <button id="btn-restart" type="button">↻ Restart <kbd>R</kbd></button>
+  <span id="keys-help">Mouse click · or ←↑↓→ + Enter</span>
+</footer>
+
+<script src="js/rng.js"></script>
+<script src="js/art-primitives.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/differences.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/input.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
